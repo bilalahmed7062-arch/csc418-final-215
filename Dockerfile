@@ -6,7 +6,7 @@ COPY src ./src
 RUN mvn clean package -DskipTests
 
 # Stage 2: Lightweight Java 17 runtime
-FROM eclipse-temurin:17-jre-alpine
+FROM eclipse-temurin:17-jre
 WORKDIR /app
 ENV REG_NO=FA23-BSE-215
 COPY --from=builder /build/target/shopcalc.jar /app/shopcalc.jar
